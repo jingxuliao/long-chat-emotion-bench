@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "long-chat-emotion-bench"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+emotion-bench = "emotion_bench.runner:main"
+
+[tool.setuptools]
+packages = ["emotion_bench", "emotion_bench.dataset", "emotion_bench.snapshots"]
+package-dir = {emotion_bench = "src/emotion_bench", "emotion_bench.dataset" = "dataset", "emotion_bench.snapshots" = "snapshots"}
+
+[tool.setuptools.package-data]
+"*" = ["*.json"]
